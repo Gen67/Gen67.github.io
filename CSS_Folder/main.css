@@ -71,7 +71,7 @@
     --shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.75);
 
     /* Boards (the panels that hold each section) */
-    --panel: rgba(24, 17, 12, 0.88);
+    --panel: #24170f;
     --panel-edge: inset 0 1px 0 rgba(255, 235, 205, 0.07);
     --header-bg: rgba(20, 14, 10, 0.96);
 
@@ -79,6 +79,13 @@
     --wood-overlay: linear-gradient(rgba(44, 26, 13, 0.42), rgba(18, 11, 7, 0.62));
     --wood-img: url('../images/bg/wood-dark-1920.webp');
     --wood-img-small: url('../images/bg/wood-dark-960.webp');
+
+    /* Board texture: rich reddish-brown wood. The overlay keeps text readable. */
+    --board-texture: url('../images/bg/board-dark-1600.webp');
+    --board-texture-small: url('../images/bg/board-dark-800.webp');
+    --board-tex: var(--board-texture-small);   /* switches to the large file on wide screens */
+    --board-overlay: linear-gradient(rgba(14, 8, 5, 0.68), rgba(14, 8, 5, 0.68));
+    --header-overlay: linear-gradient(rgba(14, 8, 5, 0.8), rgba(14, 8, 5, 0.8));
 
     /* Footer photo (dark mode only) */
     --footer-photo: linear-gradient(rgba(16, 10, 7, 0.84), rgba(16, 10, 7, 0.92)), url('../images/bg/coffee-table-1280.webp');
@@ -119,7 +126,7 @@ html[data-theme="light"] {
     --error: #b3261e;
     --shadow: 0 20px 40px -24px rgba(70, 50, 28, 0.45);
 
-    --panel: rgba(255, 255, 255, 0.88);
+    --panel: #f4eee3;
     --panel-edge: inset 0 1px 0 rgba(255, 255, 255, 0.9);
     --header-bg: rgba(255, 255, 255, 0.96);
 
@@ -127,8 +134,14 @@ html[data-theme="light"] {
     --wood-img: url('../images/bg/wood-light-1920.webp');
     --wood-img-small: url('../images/bg/wood-light-960.webp');
 
-    --footer-photo: none;
-    --footer-photo-small: none;
+    /* Board texture: pale weathered planks, softened with a warm white overlay */
+    --board-texture: url('../images/bg/board-light-1600.webp');
+    --board-texture-small: url('../images/bg/board-light-800.webp');
+    --board-overlay: linear-gradient(rgba(255, 252, 246, 0.76), rgba(255, 252, 246, 0.76));
+    --header-overlay: linear-gradient(rgba(255, 252, 246, 0.9), rgba(255, 252, 246, 0.9));
+
+    --footer-photo: var(--board-overlay), var(--board-tex);
+    --footer-photo-small: var(--board-overlay), var(--board-texture-small);
 
     --decor-intro-a: url('../images/decor/leaf-cluster.webp');
     --decor-intro-b: url('../images/decor/leaf-pair.webp');
@@ -194,7 +207,9 @@ main {
 }
 
 
-/* --- Boards (every section is one) --- */
+/* --- Boards (every section is one) ---
+   Each board has the wood texture: dark = reddish-brown grain,
+   light = pale planks, with an overlay so the text stays readable. */
 
 .intro-section,
 .slider-wrap,
@@ -210,6 +225,10 @@ main {
     width: 100%;
     padding: var(--space-xl) var(--space-lg);
     background-color: var(--panel);
+    background-image: var(--board-overlay), var(--board-tex);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow), var(--panel-edge);
@@ -305,6 +324,9 @@ main {
     min-height: var(--header-height);
     padding: 0 var(--space-lg);
     background-color: var(--header-bg);
+    background-image: var(--header-overlay), var(--board-tex);
+    background-size: cover;
+    background-position: center;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow), var(--panel-edge);
@@ -497,7 +519,9 @@ main {
     padding: clamp(var(--space-xl), 6vw, var(--space-2xl));
     background-image:
         radial-gradient(circle at 12% 18%, var(--intro-glow), transparent 55%),
-        radial-gradient(circle at 90% 92%, var(--intro-glow), transparent 50%);
+        radial-gradient(circle at 90% 92%, var(--intro-glow), transparent 50%),
+        var(--board-overlay),
+        var(--board-tex);
 }
 
 
@@ -2207,6 +2231,10 @@ html[data-theme="light"] .skill-bar-fill {
 }
 
 @media (min-width: 769px) {
+    :root {
+        --board-tex: var(--board-texture);
+    }
+
     body::before {
         background-image: var(--wood-overlay), var(--wood-img);
     }
